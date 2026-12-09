@@ -13,7 +13,15 @@ Every news item can go out as a 10-second still Reel with its own song.
    Fonts: Russo One (text), Anton (logo) — in fonts.zip.
 4. Send the design to Rustam for approval.
 5. Song: Suno in Rustam's Chrome (suno.com/create, Simple mode). Prompt: "Instrumental only, no vocals." + mood that fits the story + BPM + "strong from the first second". Suno makes 2 songs: ALWAYS take the first (top) one. Download: song page → ⋯ → Download → MP3 → Download. If Chrome leaves a .tmp file in Downloads, it is the full MP3 — stage and use it.
-6. Make the Reel: python3 make_reel.py design.png song.mp3 FUTBOX-reel-<name>.mp4 (picks the loudest 10 s; H.264 CRF 16, 30 fps, AAC 192k, fades, -14 LUFS).
+6. Make the Reel — STANDARD STYLE for all Reel templates and YouTube Shorts (approved 9 Dec 2026), make_animated_reel.py:
+   M.make(html, 'word2'|'match2'|'quote2', song.mp3, FUTBOX-reel-<name>.mp4, start=None)
+   - the design is split into 2 layers (reel_layers.py): photo layer and text layer
+   - photo layer pulses (6% zoom) and shakes (14 px) on the song's bass hits + very slow push-in
+   - pink embers and soft pink haze (embers.py, FUTBOX pinks) float slowly up from the bottom and fade out at the headline
+     (word2: y 1290, quote2: 1240, match2: 1050) — background only, behind the text
+   - text, logo, circle photo and bottom line stay still on top
+   - 10 s from the loudest part of the song; H.264 CRF 17, 30 fps, AAC 192k, fades, -14 LUFS
+   (make_reel.py = old fully still version, only if Rustam asks for no movement.)
 7. Save: song → E:\FUTBOX\REFERENCE\Songs for Reels\<Song name>.mp3, Reel → E:\FUTBOX\Reels\.
 8. Send the Reel to Rustam; publish only after he says "Post" (Buffer ig_post_type reels + Telegram channel).
 
@@ -24,6 +32,9 @@ Every news item can go out as a 10-second still Reel with its own song.
 - Big word glows pink; the news line under it is in ONE pink box (no gaps between lines).
 - Bottom line: "FUTBOL YANGILIKLARI · @FUTBOX.UZ" between two pink lines (no full pink bar).
 - Match: league name centred above a dark card with a pink edge (logos, score, scorers); FULL TIME centred at the bottom of the card; whole block placed low; tags under the card.
+
+## Examples
+- Animated style test: FUTBOX-short-vini-bench-v3.mp4 (Rustam: "Looks good, save this style for all the reel templates").
 
 ## First example
 Vini benched v Arsenal, 9 Dec 2026: design v2-word.png, song "Final Whistle" (from 49.6 s), FUTBOX-reel-vini-bench.mp4. Rustam: "Sounds perfect".
